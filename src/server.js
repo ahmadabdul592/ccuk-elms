@@ -207,13 +207,7 @@ function serveAsset(req, res, pathname) {
 
 function landing(req, res, ctx) {
   if (ctx.user) return redirect(res, '/dashboard');
-  const counts = db.prepare(
-    `SELECT
-      (SELECT COUNT(*) FROM users WHERE role='student') AS students,
-      (SELECT COUNT(*) FROM courses WHERE archived=0) AS courses,
-      (SELECT COUNT(*) FROM submissions) AS submissions`
-  ).get();
-  return send(res, 200, landingPage({ user: null, stats: counts }));
+  return send(res, 200, landingPage({ user: null }));
 }
 
 function showLogin(ctx, { error = '', notice = '', as = '' } = {}) {

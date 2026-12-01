@@ -85,11 +85,7 @@ const ROLES = {
   }
 };
 
-export function landingPage({ user = null, stats = {} } = {}) {
-  const studentCount = stats.students ?? 6;
-  const courseCount = stats.courses ?? 6;
-  const submissionCount = stats.submissions ?? 10;
-
+export function landingPage({ user = null } = {}) {
   const roles = Object.entries(ROLES);
   const body = `
   <section class="hero container">
@@ -258,22 +254,6 @@ export function landingPage({ user = null, stats = {} } = {}) {
     </div>
   </section>
 
-  <section class="section" id="demo">
-    <div class="container">
-      <div class="section-head center">
-        <p class="eyebrow">Especially for the defence panel</p>
-        <h2>Try all three roles in under a minute.</h2>
-        <p>Every demo account uses the same password, <strong>demo1234</strong>. Nothing is installed and no data leaves this machine.</p>
-      </div>
-      <div class="demo-grid">
-        ${demoCard('Student', 'Fatima Abdullahi', 'fatima.abdullahi@ccuk.edu.ng', 'Course materials, deadline tracking, quiz attempts and CA results.', 'student')}
-        ${demoCard('Instructor', 'Dr. Aisha Bello', 'aisha.bello@ccuk.edu.ng', 'Publish materials, set assignments, grade submissions and review class reports.', 'instructor')}
-        ${demoCard('Administrator', 'Sani Usman', 'admin@ccuk.edu.ng', 'Account and role management, course oversight and faculty-wide reporting.', 'administrator')}
-      </div>
-      <p class="tiny muted mt-2" style="text-align:center">Live figures from this installation: ${studentCount} students · ${courseCount} courses · ${submissionCount} submissions recorded.</p>
-    </div>
-  </section>
-
   <section class="container" style="padding-bottom:5rem">
     <div class="cta-band">
       <div>
@@ -289,21 +269,6 @@ export function landingPage({ user = null, stats = {} } = {}) {
   `;
 
   return publicLayout({ title: 'E-Learning Management System', body, user });
-}
-
-function demoCard(role, name, email, copy, key) {
-  return `<article class="demo-card">
-    <span class="role-pill">${esc(role)}</span>
-    <div>
-      <h3 style="font-size:1rem">${esc(name)}</h3>
-      <p class="small muted" style="margin:.3rem 0 0">${esc(copy)}</p>
-    </div>
-    <dl>
-      <dt>Email</dt><dd>${esc(email)}</dd>
-      <dt>Password</dt><dd>demo1234</dd>
-    </dl>
-    <a class="btn btn-ghost btn-sm btn-block" href="/login?as=${key}">Use this account ${icon('arrow', 15)}</a>
-  </article>`;
 }
 
 /* ------------------------------------------------------------------ */
