@@ -945,5 +945,5 @@ process.on('SIGTERM', () => {
 process.on('SIGINT', () => server.close(() => process.exit(0)));
 
 server.listen(PORT, HOST, () => {
-  console.log(`[ELMS] Capital City University Kano portal listening on http://${HOST}:${PORT}`);
+  console.log(`Capital City University Kano portal listening on http://${HOST}:${PORT}`);
 });

@@ -392,11 +392,11 @@ export function loginPage({ error = '', csrf = '', as = '', notice = '' }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in · CCU Kano ELMS</title>
   <meta name="theme-color" content="#0b3d2a">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/ccu-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/styles.css?v=5">
 </head>
 <body class="auth-body">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -489,11 +489,11 @@ export function registerPage({ error = '', csrf = '', values = {}, departments =
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create account · CCU Kano ELMS</title>
   <meta name="theme-color" content="#0b3d2a">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/ccu-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/styles.css?v=5">
 </head>
 <body class="auth-body">
   <a class="skip-link" href="#main">Skip to content</a>

@@ -168,7 +168,7 @@ strong { font-weight: 700; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 0.95rem; letter-spacing: -0.01em; }
 .brand-text span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.02em; }
-.crest { flex: 0 0 auto; }
+.crest { display: block; flex: 0 0 auto; object-fit: contain; }
 
 /* ------------------------------------------------------------------
    Public header

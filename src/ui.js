@@ -46,14 +46,7 @@ export function icon(name, size = 20, cls = '') {
 }
 
 export function crest(size = 40, cls = '') {
-  return `<svg class="crest ${cls}" width="${size}" height="${size}" viewBox="0 0 48 52" role="img" aria-label="Capital City University crest">
-    <path d="M24 2 44 8v17c0 11-8 19-20 24C12 44 4 36 4 25V8z" fill="#0b3d2a"/>
-    <path d="M24 6 40 11v14c0 9-6.5 15.5-16 20-9.5-4.5-16-11-16-20V11z" fill="none" stroke="#d9a93c" stroke-width="1.6"/>
-    <path d="M13 20.5c4-2.2 7-2.2 11 0 4-2.2 7-2.2 11 0" fill="none" stroke="#f7f3e6" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M13 20.5V31c4-2 7-2 11 0 4-2.7 7-2.7 11 0V20.5" fill="none" stroke="#f7f3e6" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M24 20.5V31" stroke="#d9a93c" stroke-width="1.4"/>
-    <path d="m24 35 1.4 3 3.3.4-2.4 2.3.6 3.3-2.9-1.6-2.9 1.6.6-3.3-2.4-2.3 3.3-.4z" fill="#d9a93c"/>
-  </svg>`;
+  return `<img class="crest ${cls}" src="/assets/ccu-logo.png" width="${size}" height="${size}" alt="Capital City University crest">`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -144,11 +137,11 @@ export function publicLayout({ title, body, user = null, active = '' }) {
   <title>${esc(title)} · CCU Kano ELMS</title>
   <meta name="description" content="The E-Learning Management System for Capital City University, Kano. Course materials, assignments, quizzes, results and faculty communication in one lightweight portal.">
   <meta name="theme-color" content="#0b3d2a">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/ccu-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/styles.css?v=5">
 </head>
 <body class="public-body">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -260,11 +253,11 @@ export function appLayout({ user, title, subtitle = '', body, active = '', csrf,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)} · CCU Kano ELMS</title>
   <meta name="theme-color" content="#0b3d2a">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/ccu-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/styles.css?v=5">
 </head>
 <body class="app-body">
   <a class="skip-link" href="#main">Skip to content</a>
