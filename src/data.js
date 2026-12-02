@@ -96,6 +96,16 @@ export function getMaterial(id) {
   return db.prepare('SELECT * FROM materials WHERE id = ?').get(id);
 }
 
+export function listClassSessions(courseId) {
+  return db
+    .prepare(
+      `SELECT s.*, u.name AS publisher_name FROM class_sessions s
+       JOIN users u ON u.id = s.published_by
+       WHERE s.course_id = ? ORDER BY COALESCE(s.scheduled_at, s.created_at) DESC, s.id DESC`
+    )
+    .all(courseId);
+}
+
 export function listAnnouncementsFor(user, limit = 10) {
   if (!user) return [];
   if (user.role === 'administrator') {

@@ -42,6 +42,7 @@ New students can also self-register; instructor and admin accounts are created b
 - **FR3–FR4 Roles** — student / instructor / administrator enforced on every route and action.
 - **FR5–FR6 Courses** — catalogue with search and level filters, self-enrolment, instructor course creation, archiving.
 - **FR7 Materials** — upload, list by week/topic, authenticated download.
+- **Live classes** — instructors share scheduled meeting links and recording URLs with enrolled students from the course stream.
 - **FR8–FR9 Assignments** — create with due dates and attachments, student file submission, late-submission rules, grading with feedback.
 - **FR10 Quizzes** — multiple-choice quizzes, countdown timer, auto-submit, automatic marking, answer review with explanations.
 - **FR11 Gradebook** — continuous assessment (70%) and examination (30%) weighting, letter grades, per-course and per-faculty reports, print view.
@@ -52,7 +53,7 @@ New students can also self-register; instructor and admin accounts are created b
 
 ## Data model
 
-The database is a normalised relational schema of **13 tables**, defined in [`sql/schema.sql`](sql/schema.sql) (`src/db.js` executes the same DDL on first start). The dump is structure only — no seed rows and no password hashes — so it can be compared directly with the ER diagram and data dictionary in the project report.
+The database is a normalised relational schema of **14 tables**, defined in [`sql/schema.sql`](sql/schema.sql) (`src/db.js` executes the same DDL on first start). The dump is structure only — no seed rows and no password hashes — so it can be compared directly with the ER diagram and data dictionary in the project report.
 
 | Table | Purpose | Key columns and constraints |
 | --- | --- | --- |
@@ -60,6 +61,7 @@ The database is a normalised relational schema of **13 tables**, defined in [`sq
 | `courses` | Course catalogue per semester | `code` UNIQUE, `instructor_id` → `users`, `archived` flag for soft retirement |
 | `enrolments` | Student ↔ course membership (junction) | UNIQUE (`user_id`, `course_id`); both FKs cascade on delete |
 | `materials` | Lecture notes, files and links | `course_id` → `courses`, `kind` CHECK in (note, file, link), `uploaded_by` → `users` |
+| `class_sessions` | Live lecture meetings and class recording links | `course_id` → `courses`, `kind` CHECK in (live, recording), `published_by` → `users` |
 | `assignments` | Coursework with due dates | `course_id` → `courses`, `max_score`, `allow_late` |
 | `submissions` | One student's answer to one assignment | UNIQUE (`assignment_id`, `student_id`), `score`, `feedback`, `graded_by` → `users` |
 | `quizzes` | Auto-marked assessments | `course_id` → `courses`, `duration_min`, `published` |
@@ -74,7 +76,7 @@ The database is a normalised relational schema of **13 tables**, defined in [`sq
 
 - One `user` (student) enrols in many `courses`; one `course` has many students — resolved by `enrolments`.
 - One `instructor` teaches many `courses`; a course has one instructor, referenced by `courses.instructor_id`.
-- A `course` owns many `materials`, `assignments`, `quizzes`, `announcements` and `forum_threads`.
+- A `course` owns many `materials`, `class_sessions`, `assignments`, `quizzes`, `announcements` and `forum_threads`.
 - An `assignment` receives many `submissions`, at most one per student (enforced by the composite UNIQUE key).
 - A `quiz` contains many `questions` and records many `quiz_attempts`; each question has exactly one correct option.
 - A `forum_thread` contains many `forum_posts`; a `user` writes many threads and posts.

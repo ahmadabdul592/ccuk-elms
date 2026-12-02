@@ -181,8 +181,8 @@ export function publicLayout({ title, body, user = null, active = '' }) {
         ${crest(48)}
         <div>
           <strong>Capital City University, Kano</strong>
-          <p>Faculty of Computing and Physical Science<br>Along Zaria Road, Kano State, Nigeria</p>
-          <p class="footer-meta">ELMS · 2026/2027 First Semester</p>
+          <p>Faculty of Computing and Physical Science<br> Dawaki Road Nasarawa GRA, Kano State, Nigeria</p>
+          <p class="footer-meta">ELMS For CCUK Students</p>
         </div>
       </div>
       <div class="footer-col">
@@ -205,8 +205,8 @@ export function publicLayout({ title, body, user = null, active = '' }) {
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© ${new Date().getFullYear()} Capital City University, Kano. Built for low-bandwidth campus networks.</p>
-      <p>Design Science Project · Computer Science Department</p>
+      <p>© ${new Date().getFullYear()} Capital City University, Kano.</p>
+      <p>Designed By Suraj Muhammad Suraj · Software Engineering Department</p>
     </div>
   </footer>
   <script src="/assets/app.js?v=4" defer></script>

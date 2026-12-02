@@ -11,7 +11,7 @@ import {
   createSession, destroySession, getSession, checkCsrf, sessionCookie, clearCookie,
   throttleKey, isLocked, recordFailure, clearFailures, SESSION_COOKIE
 } from './auth.js';
-import { getCourse, listCourses, listMyCourses, listTeachingCourses, canManage, isEnrolled, courseProgressForStudent } from './data.js';
+import { getCourse, listCourses, listMyCourses, listTeachingCourses, canManage, isEnrolled, courseProgressForStudent, listClassSessions } from './data.js';
 import {
   getUser, listMaterials, getMaterial, listAnnouncementsFor, listCourseAnnouncements,
   listThreads, getThread, listReplies, listAssignments, getAssignment, getSubmission,
@@ -99,6 +99,16 @@ function parseWhen(value) {
   if (!s) return null;
   const d = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(s) ? s : `${s}:00+01:00`);
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
+}
+
+function validExternalUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 function saveUpload(file, dir) {
@@ -435,6 +445,32 @@ async function handle(ctx) {
       return redirect(res, `/courses/${id}`, 'Material published.', 'ok');
     }
 
+    if (parts.length === 3 && parts[2] === 'class-sessions' && method === 'POST') {
+      if (!manage) throw new HttpError(403, 'Only the course instructor can share class links.');
+      verifyCsrf(ctx);
+      const kind = readString(ctx.body, 'kind', 20);
+      const title = readString(ctx.body, 'title', 140);
+      const description = readString(ctx.body, 'description', 300);
+      const sessionUrl = validExternalUrl(readString(ctx.body, 'url', 2000));
+      const scheduledAt = kind === 'live' ? parseWhen(ctx.body.scheduled_at) : null;
+      if (!['live', 'recording'].includes(kind) || !title || !sessionUrl || (kind === 'live' && !scheduledAt)) {
+        return redirect(res, `/courses/${id}`, 'Enter a title and a valid https:// or http:// link. Live lectures also need a valid date and time.', 'error');
+      }
+      db.prepare(
+        `INSERT INTO class_sessions (course_id, kind, title, description, url, scheduled_at, published_by, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      ).run(id, kind, title, description, sessionUrl, scheduledAt, user.id, new Date().toISOString());
+      return redirect(res, `/courses/${id}`, kind === 'live' ? 'Live lecture link shared with enrolled students.' : 'Class recording shared with enrolled students.', 'ok');
+    }
+
+    if (parts.length === 5 && parts[2] === 'class-sessions' && /^\d+$/.test(parts[3]) && parts[4] === 'delete' && method === 'POST') {
+      if (!manage) throw new HttpError(403, 'Only the course instructor can remove class links.');
+      verifyCsrf(ctx);
+      const result = db.prepare('DELETE FROM class_sessions WHERE id = ? AND course_id = ?').run(Number(parts[3]), id);
+      if (!result.changes) throw new HttpError(404, 'That class link could not be found.');
+      return redirect(res, `/courses/${id}`, 'Class link removed.', 'ok');
+    }
+
     if (parts.length === 3 && parts[2] === 'assignments' && method === 'POST') {
       if (!manage) throw new HttpError(403, 'Only the course instructor can set assignments.');
       verifyCsrf(ctx);
@@ -476,6 +512,7 @@ async function handle(ctx) {
       const data = { announcements: listCourseAnnouncements(id) };
       if (tab === 'stream') {
         data.materials = listMaterials(id);
+        data.classSessions = listClassSessions(id);
         data.assignments = listAssignments(id);
         data.threads = listThreads(user).filter((t) => t.course_id === id);
       }

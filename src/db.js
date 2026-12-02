@@ -68,6 +68,18 @@ CREATE TABLE IF NOT EXISTS materials (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS class_sessions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('live','recording')),
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL,
+  scheduled_at TEXT,
+  published_by INTEGER NOT NULL REFERENCES users(id),
+  created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS assignments (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
@@ -164,6 +176,7 @@ CREATE TABLE IF NOT EXISTS sessions (
 
 CREATE INDEX IF NOT EXISTS idx_enrol_course ON enrolments(course_id);
 CREATE INDEX IF NOT EXISTS idx_materials_course ON materials(course_id);
+CREATE INDEX IF NOT EXISTS idx_class_sessions_course ON class_sessions(course_id);
 CREATE INDEX IF NOT EXISTS idx_assignments_course ON assignments(course_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_student ON submissions(student_id);
 CREATE INDEX IF NOT EXISTS idx_attempts_student ON quiz_attempts(student_id);

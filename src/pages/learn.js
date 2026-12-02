@@ -174,7 +174,7 @@ export function coursePage({ user, course, access, tab, data, csrf, flashMsg, fl
 /* ---------------------------- stream ------------------------------ */
 
 function streamTab({ user, course, access, data, csrf }) {
-  const { announcements = [], materials = [], assignments = [], threads = [] } = data;
+  const { announcements = [], materials = [], classSessions = [], assignments = [], threads = [] } = data;
   const canPost = access.manage;
   const locked = user.role === 'student' && !access.enrolled;
 
@@ -231,6 +231,52 @@ function streamTab({ user, course, access, data, csrf }) {
     </div>
 
     <aside class="stack">
+      <section class="card">
+        <div class="card-head"><div><h2>Live lectures &amp; recordings</h2><p>${classSessions.length} shared link${classSessions.length === 1 ? '' : 's'}</p></div></div>
+        ${
+          classSessions.length
+            ? `<div class="list">${classSessions.map((session) => `<div class="list-item">
+                <span class="list-icon ${session.kind === 'live' ? 'gold' : 'sage'}">${icon(session.kind === 'live' ? 'calendar' : 'link', 18)}</span>
+                <span class="list-body">
+                  <strong>${esc(session.title)}</strong>
+                  <span>${session.kind === 'live' ? `Live lecture${session.scheduled_at ? ` · ${esc(fmtDateTime(session.scheduled_at))}` : ''}` : 'Class recording'}${session.description ? ` · ${esc(session.description)}` : ''}</span>
+                  <span>Shared by ${esc(session.publisher_name)}</span>
+                </span>
+                <span class="list-side"><a class="btn btn-ghost btn-sm" href="${esc(session.url)}" target="_blank" rel="noopener noreferrer">${session.kind === 'live' ? 'Join' : 'Watch'} ${icon('arrow', 14)}</a>
+                  ${canPost ? `<form method="post" action="/courses/${course.id}/class-sessions/${session.id}/delete" data-confirm="Remove this shared class link?">${csrfInput(csrf)}<button class="btn btn-ghost btn-sm" type="submit">Remove</button></form>` : ''}
+                </span>
+              </div>`).join('')}</div>`
+            : emptyState({ iconName: 'link', title: 'No class links yet', copy: canPost ? 'Share a live lecture link or recording for your students.' : 'Your lecturer has not shared a live lecture or recording yet.' })
+        }
+        ${
+          canPost
+            ? `<div class="card-foot stack">
+                <details>
+                  <summary class="link-arrow">${icon('plus', 15)} Share a live lecture</summary>
+                  <form method="post" action="/courses/${course.id}/class-sessions" class="form-grid mt-2">
+                    ${csrfInput(csrf)}<input type="hidden" name="kind" value="live">
+                    <div class="field"><label for="live-title">Lecture title</label><input class="input" id="live-title" name="title" required maxlength="140" placeholder="Week 4 — Graph traversal"></div>
+                    <div class="field"><label for="live-url">Meeting link</label><input class="input" id="live-url" name="url" type="url" required maxlength="2000" placeholder="https://..."></div>
+                    <div class="field"><label for="live-time">Date &amp; time</label><input class="input" id="live-time" name="scheduled_at" type="datetime-local" required></div>
+                    <div class="field"><label for="live-description">Note (optional)</label><input class="input" id="live-description" name="description" maxlength="300" placeholder="Joining instructions"></div>
+                    <button class="btn btn-primary btn-sm" type="submit">Share meeting link</button>
+                  </form>
+                </details>
+                <details>
+                  <summary class="link-arrow">${icon('link', 15)} Share a class recording</summary>
+                  <form method="post" action="/courses/${course.id}/class-sessions" class="form-grid mt-2">
+                    ${csrfInput(csrf)}<input type="hidden" name="kind" value="recording">
+                    <div class="field"><label for="recording-title">Recording title</label><input class="input" id="recording-title" name="title" required maxlength="140" placeholder="Week 4 — Graph traversal recording"></div>
+                    <div class="field"><label for="recording-url">Recording link</label><input class="input" id="recording-url" name="url" type="url" required maxlength="2000" placeholder="https://..."></div>
+                    <div class="field"><label for="recording-description">Note (optional)</label><input class="input" id="recording-description" name="description" maxlength="300" placeholder="Topics covered"></div>
+                    <button class="btn btn-primary btn-sm" type="submit">Share recording</button>
+                  </form>
+                </details>
+              </div>`
+            : ''
+        }
+      </section>
+
       <section class="card">
         <div class="card-head"><div><h2>Course materials</h2><p>${materials.length} resource${materials.length === 1 ? '' : 's'}</p></div></div>
         ${

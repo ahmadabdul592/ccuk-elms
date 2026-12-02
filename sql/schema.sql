@@ -3,7 +3,7 @@
 --
 -- Dialect : SQLite 3 (node:sqlite)
 -- Source  : data/elms.db, generated from sqlite_master
--- Tables  : 13, indexes: 6
+-- Tables  : 14, indexes: 7
 --
 -- This file contains structure only: no seed rows, no password hashes.
 -- Logical model maps to the project report as: users 1-n enrolments n-1 courses,
@@ -56,6 +56,18 @@ CREATE TABLE courses (
   instructor_id INTEGER REFERENCES users(id),
   semester TEXT NOT NULL,
   archived INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE class_sessions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('live','recording')),
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL,
+  scheduled_at TEXT,
+  published_by INTEGER NOT NULL REFERENCES users(id),
   created_at TEXT NOT NULL
 );
 
@@ -174,6 +186,7 @@ CREATE TABLE users (
 -- ---------------------------------------------------------------
 
 CREATE INDEX idx_assignments_course ON assignments(course_id);
+CREATE INDEX idx_class_sessions_course ON class_sessions(course_id);
 CREATE INDEX idx_attempts_student ON quiz_attempts(student_id);
 CREATE INDEX idx_enrol_course ON enrolments(course_id);
 CREATE INDEX idx_materials_course ON materials(course_id);
