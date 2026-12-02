@@ -1,6 +1,6 @@
 # CCU Kano — E-Learning Management System (ELMS)
 
-An E-Learning Management System for **Capital City University, Kano** — Faculty of Computing and Physical Science. Built from the project's Chapter 1–3 documents (requirements FR1–FR13, RBAC, three-tier architecture).
+An E-Learning Management System for **Capital City University, Kano** — Faculty of Computing and Physical Science. (requirements FR1–FR13, RBAC, three-tier architecture).
 
 ## Stack
 
@@ -10,7 +10,7 @@ An E-Learning Management System for **Capital City University, Kano** — Facult
 | Application | Node.js 22+ (ES modules), zero third-party dependencies |
 | Data | SQLite via the built-in `node:sqlite` module, prepared statements throughout |
 
-The original proposal specified PHP 8 + MySQL + Apache. Those could not be installed in the build environment, so the same three-tier design, role-based access control, salted password hashing (`scrypt`) and parameterised SQL were implemented on the Node platform the host provides. No external packages are required: `npm start` is enough.
+No external packages are required: `npm start` is enough.
 
 ## Run
 
@@ -88,32 +88,4 @@ The database is a normalised relational schema of **13 tables**, defined in [`sq
 - **Soft deletion** is used for courses (`archived`) because historical grades and submissions must survive retirement; users are suspended rather than deleted for the same reason.
 - **Timestamps** are stored as ISO-8601 TEXT for portability; `sessions.expires_at` is compared on every request.
 - **Indexes** cover the foreign-key columns used by list queries: enrolments, materials, assignments, submissions, quiz attempts and forum posts.
-- **Dialect**: the live system uses SQLite (`node:sqlite`); the header of `sql/schema.sql` lists the substitutions needed for MySQL 8 (`AUTO_INCREMENT`, `VARCHAR`, `InnoDB`) to match the report's PHP/MySQL target.
-
-## Project structure
-
-```
-src/
-  server.js        HTTP server, routing, auth gate, CSRF, RBAC, uploads, grading, quiz scoring
-  db.js            Schema creation and realistic CCU seed data
-  data.js          Queries, progress/CA calculations, reports, dashboards
-  auth.js          Sessions, scrypt hashing, CSRF helpers
-  lib.js           Escaping, date formatting, password hashing, multipart parser
-  ui.js            Layout, navigation, shared components, icons, crest
-  pages/
-    public.js      Landing page, login, registration, error pages
-    dashboard.js   Student / instructor / administrator dashboards
-    learn.js       Catalogue, course workspace, assignments, quizzes, gradebook, forum
-    admin.js       Reports, user management, profile
-public/assets/
-  styles.css       Design system and page components
-  app.js           Mobile drawer, filters, tabs, quiz timer, form enhancements
-  favicon.svg      CCU crest favicon
-sql/schema.sql     Plain SQL schema dump (13 tables, 6 indexes)
-data/elms.db       SQLite database (created on first run)
-storage/           Uploaded materials and submissions (created on first run)
-```
-
-## Scope boundaries
-
-As defined in the proposal, the system deliberately excludes video streaming, native mobile apps and AI-driven analytics. The quiz timer is enforced in the browser and re-validated on the server at submission time; it is not a proctoring mechanism.
+- **Dialect**: the live system uses SQLite (`node:sqlite`); the header of `sql/schema.sql` 
