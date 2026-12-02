@@ -331,7 +331,7 @@ export function appLayout({ user, title, subtitle = '', body, active = '', csrf,
       </main>
       <footer class="app-footer">
         <p>Capital City University, Kano · Faculty of Computing and Physical Science</p>
-        <p>ELMS v1.0 · 2026/2027 First Semester</p>
+        <p>ELMS v1.0 · 2026/2027</p>
       </footer>
     </div>
   </div>
