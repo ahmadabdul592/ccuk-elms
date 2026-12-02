@@ -99,7 +99,7 @@ function studentDashboard({ user, overview, announcements, csrf }) {
   const nextClass = courses[0] || null;
 
   return `
-  <section class="welcome-card">
+  <section class="welcome-card" data-live-dashboard>
     <div class="welcome-main">
       ${avatar(user.name, 'lg')}
       <div>
@@ -216,7 +216,7 @@ function studentDashboard({ user, overview, announcements, csrf }) {
 function instructorDashboard({ user, overview, queue, announcements, csrf }) {
   const { courses, students, submissions, pending, avg, recent } = overview;
   return `
-  <section class="welcome-card">
+  <section class="welcome-card" data-live-dashboard>
     <div class="welcome-main">
       ${avatar(user.name, 'lg')}
       <div>
@@ -309,7 +309,7 @@ function instructorDashboard({ user, overview, queue, announcements, csrf }) {
 function adminDashboard({ user, overview, announcements, csrf }) {
   const { roleCounts, totals, byDept, recentUsers, courseRows, engagement } = overview;
   return `
-  <section class="welcome-card welcome-admin">
+  <section class="welcome-card welcome-admin" data-live-dashboard>
     <div class="welcome-main">
       ${avatar(user.name, 'lg')}
       <div>

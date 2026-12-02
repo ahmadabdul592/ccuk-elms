@@ -5,6 +5,16 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  /* ---------------- Live dashboard updates ---------------- */
+  if ($('[data-live-dashboard]') && window.EventSource) {
+    const updates = new EventSource('/events/dashboard');
+    let refreshTimer;
+    updates.addEventListener('dashboard-update', () => {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => window.location.reload(), 250);
+    });
+  }
+
   /* ---------------- Mobile navigation ---------------- */
   const siteMenu = $('[data-menu-toggle]');
   const siteNav = $('#site-nav');

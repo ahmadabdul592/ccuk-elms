@@ -44,6 +44,18 @@ const MIME = {
 };
 
 const GUEST_COOKIE = 'elms_csrf';
+const dashboardClients = new Set();
+
+function broadcastDashboardUpdate() {
+  const message = `event: dashboard-update\ndata: ${Date.now()}\n\n`;
+  for (const client of dashboardClients) {
+    if (client.destroyed || client.writableEnded) {
+      dashboardClients.delete(client);
+      continue;
+    }
+    client.write(message);
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /*  Response helpers                                                   */
@@ -325,6 +337,25 @@ async function handle(ctx) {
   if (!user) {
     if (method === 'GET') return redirect(res, '/login', 'Please sign in to continue.', 'error');
     throw new HttpError(401, 'Please sign in to continue.');
+  }
+
+  if (pathname === '/events/dashboard' && method === 'GET') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
+      ...securityHeaders()
+    });
+    res.flushHeaders();
+    res.write(': connected\n\n');
+    dashboardClients.add(res);
+    const heartbeat = setInterval(() => res.write(': keep-alive\n\n'), 20_000);
+    res.on('close', () => {
+      clearInterval(heartbeat);
+      dashboardClients.delete(res);
+    });
+    return;
   }
 
   const flash = flashFrom(url);
@@ -955,6 +986,9 @@ const server = http.createServer(async (req, res) => {
   try {
     ctx = await buildContext(req, res, url);
     await handle(ctx);
+    if (req.method === 'POST' && (ctx.user || url.pathname === '/register') && res.statusCode >= 200 && res.statusCode < 400) {
+      broadcastDashboardUpdate();
+    }
   } catch (err) {
     const status = err instanceof HttpError ? err.status : 500;
     if (status === 500) console.error('[ELMS]', err);
@@ -970,10 +1004,19 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+function closeDashboardClients() {
+  for (const client of dashboardClients) client.end();
+  dashboardClients.clear();
+}
+
 process.on('SIGTERM', () => {
+  closeDashboardClients();
   server.close(() => process.exit(0));
 });
-process.on('SIGINT', () => server.close(() => process.exit(0)));
+process.on('SIGINT', () => {
+  closeDashboardClients();
+  server.close(() => process.exit(0));
+});
 
 server.listen(PORT, HOST, () => {
   console.log(`Capital City University Kano portal listening on http://${HOST}:${PORT}`);

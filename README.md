@@ -43,6 +43,7 @@ New students can also self-register; instructor and admin accounts are created b
 - **FR5–FR6 Courses** — catalogue with search and level filters, self-enrolment, instructor course creation, archiving.
 - **FR7 Materials** — upload, list by week/topic, authenticated download.
 - **Live classes** — instructors share scheduled meeting links and recording URLs with enrolled students from the course stream.
+- **Live dashboards** — dashboard pages receive server-sent update notifications after account, course, enrolment and assessment changes, then refresh their statistics and activity displays. With SQLite, run a single app instance; notifications are local to that instance.
 - **FR8–FR9 Assignments** — create with due dates and attachments, student file submission, late-submission rules, grading with feedback.
 - **FR10 Quizzes** — multiple-choice quizzes, countdown timer, auto-submit, automatic marking, answer review with explanations.
 - **FR11 Gradebook** — continuous assessment (70%) and examination (30%) weighting, letter grades, per-course and per-faculty reports, print view.
